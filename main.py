@@ -18,7 +18,6 @@ from pydantic import BaseModel
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("video-downloader")
 
-PROJECT_DIR = Path(__file__).resolve().parent.parent
 DOWNLOAD_DIR = Path(__file__).resolve().parent / "downloads"
 DOWNLOAD_DIR.mkdir(parents=True, exist_ok=True)
 MAX_DOWNLOAD_BYTES = 2 * 1024 * 1024 * 1024
@@ -157,18 +156,8 @@ def format_duration(seconds: Any) -> str | None:
 
 
 @app.get("/", include_in_schema=False)
-def frontend_index() -> FileResponse:
-    return FileResponse(PROJECT_DIR / "index.html", media_type="text/html")
-
-
-@app.get("/style.css", include_in_schema=False)
-def frontend_styles() -> FileResponse:
-    return FileResponse(PROJECT_DIR / "style.css", media_type="text/css")
-
-
-@app.get("/script.js", include_in_schema=False)
-def frontend_script() -> FileResponse:
-    return FileResponse(PROJECT_DIR / "script.js", media_type="text/javascript")
+def api_root() -> dict[str, str]:
+    return {"service": "Video Downloader API", "docs": "/docs"}
 
 
 @app.get("/api/health")
@@ -407,4 +396,4 @@ def download_file(task_id: str) -> FileResponse:
 if __name__ == "__main__":
     import uvicorn
 
-    uvicorn.run("main:app", host="127.0.0.1", port=8080, reload=False)
+    uvicorn.run("main:app", host="127.0.0.1", port=8000, reload=False)

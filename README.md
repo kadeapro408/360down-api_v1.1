@@ -1,12 +1,12 @@
 # Backend API
 
-Cette API FastAPI alimente l'interface située à la racine du projet. Elle récupère les métadonnées et télécharge des vidéos publiques via `yt-dlp` pour YouTube, TikTok et Facebook.
+Cette API FastAPI récupère les métadonnées et télécharge des vidéos publiques via `yt-dlp` pour YouTube, TikTok et Facebook. L'interface web doit être hébergée séparément.
 
 Utilisez-la uniquement pour les contenus que vous possédez ou que vous êtes autorisé à télécharger. Elle ne gère ni connexion/cookies, ni contenus privés, ni DRM et ne contourne pas les restrictions d'accès des plateformes. La disponibilité dépend de la plateforme, du pays et de la version de `yt-dlp`.
 
 ## Prérequis
 
-- Python 3.10 ou plus récent.
+- Python 3.12.
 - FFmpeg installé et disponible dans `PATH`. Il est nécessaire pour convertir l'audio en MP3 et assembler certaines pistes vidéo/audio.
 - Une connexion Internet.
 
@@ -28,9 +28,17 @@ pip install -r requirements.txt
 python main.py
 ```
 
-Ouvrez ensuite <http://127.0.0.1:8000>. Le backend sert également `index.html`, `style.css` et `script.js` ; il faut utiliser cette adresse plutôt qu'ouvrir directement le fichier HTML.
+L'API est ensuite disponible sur <http://127.0.0.1:8000> et sa documentation sur <http://127.0.0.1:8000/docs>.
 
-L'API écoute uniquement sur `127.0.0.1` par défaut. Les téléchargements terminés sont enregistrés dans `api-v1/downloads/` et peuvent aussi être récupérés via l'interface. Une tâche peut télécharger un fichier de 2 Go maximum ; deux téléchargements s'exécutent en parallèle.
+Les téléchargements terminés sont enregistrés dans `downloads/`. Une tâche peut télécharger un fichier de 2 Go maximum ; deux téléchargements s'exécutent en parallèle.
+
+## Déploiement sur Railway
+
+Le dépôt inclut un `Dockerfile` avec Python 3.12 et FFmpeg. Railway le détecte automatiquement à la racine du dépôt. Depuis Railway, créez un projet, déployez ce dépôt GitHub comme service, puis générez un domaine public dans les paramètres réseau. Le serveur écoute sur `0.0.0.0` et utilise automatiquement le port fourni par Railway (`PORT`).
+
+Vérifiez le déploiement sur `https://<votre-domaine>/api/health` ; la réponse attendue est `{"status":"ok"}`. La documentation est disponible sur `https://<votre-domaine>/docs`.
+
+Le stockage local du conteneur n'est pas durable : les fichiers téléchargés sont perdus lors d'un redéploiement ou d'un redémarrage. Pour les conserver, attachez un volume Railway monté sur `/app/downloads`. Les tâches et leur état restent en mémoire et ne survivent pas non plus aux redémarrages.
 
 ## API
 
