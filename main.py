@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 
 import yt_dlp
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
@@ -41,6 +42,12 @@ app = FastAPI(
     title="Video Downloader API",
     description="Backend local pour les liens vidéo publics compatibles avec yt-dlp.",
     version="1.0.0",
+)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 

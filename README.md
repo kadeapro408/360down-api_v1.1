@@ -37,6 +37,7 @@ Les téléchargements terminés sont enregistrés dans `downloads/`. Une tâche 
 Le dépôt inclut un `Dockerfile` avec Python 3.12 et FFmpeg. Railway le détecte automatiquement à la racine du dépôt. Depuis Railway, créez un projet, déployez ce dépôt GitHub comme service, puis générez un domaine public dans les paramètres réseau. Le serveur écoute sur `0.0.0.0` et utilise automatiquement le port fourni par Railway (`PORT`).
 
 Vérifiez le déploiement sur `https://<votre-domaine>/api/health` ; la réponse attendue est `{"status":"ok"}`. La documentation est disponible sur `https://<votre-domaine>/docs`.
+Le CORS autorise toutes les origines, méthodes HTTP et tous les en-têtes. Tout site web peut donc appeler l'API depuis un navigateur.
 
 Le stockage local du conteneur n'est pas durable : les fichiers téléchargés sont perdus lors d'un redéploiement ou d'un redémarrage. Pour les conserver, attachez un volume Railway monté sur `/app/downloads`. Les tâches et leur état restent en mémoire et ne survivent pas non plus aux redémarrages.
 
